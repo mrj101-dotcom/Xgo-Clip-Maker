@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garland Clip Maker — Save &amp; Share Stream Moments v1.3.2</title>
+<!-- Garland Clip Maker v1.3.2 — Clip notes only, no real video clips, no platform API, no external requests, works offline. See README.md for honest limits. -->
+<style>
+  :root{
+    --green:#0f766e; --green-dark:#14365d; --gold:#f5b301; --gold-dark:#d9a400;
+    --ink:#10231a; --paper:#eef6f6; --card:#ffffff; --line:#cfe3e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.5}
+  header{background:linear-gradient(135deg,var(--green-dark),var(--green) 60%,#128a7a);color:#fff;padding:28px 20px;text-align:center;border-bottom:6px solid var(--gold)}
+  header h1{margin:0;font-size:26px;letter-spacing:1px}
+  header p{margin:8px 0 0;font-size:18px;opacity:.95}
+  .badge{display:inline-block;background:var(--gold);color:var(--ink);font-weight:bold;border-radius:999px;padding:6px 16px;margin-top:14px;font-size:16px}
+  main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+  h2{font-size:22px;color:var(--green-dark);border-bottom:3px solid var(--gold);padding-bottom:8px;margin-top:44px}
+  h3{font-size:18px;color:var(--green-dark);margin:18px 0 8px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  button{font-size:18px;font-weight:bold;padding:14px 22px;border-radius:10px;border:2px solid var(--green-dark);background:var(--green);color:#fff;cursor:pointer}
+  button:hover{background:var(--green-dark)}
+  button.gold{background:var(--gold);color:var(--ink);border-color:var(--gold-dark)}
+  button.gold:hover{background:var(--gold-dark)}
+  button.ghost{background:#fff;color:var(--green-dark)}
+  button.small{padding:9px 15px;font-size:16px}
+  button.danger{background:#a11;background-color:#a11;border-color:#700}
+  button.danger:hover{background:#700}
+  label{font-weight:bold;display:block;margin:12px 0 4px}
+  input[type=text],input[type=number],textarea,select{font-size:18px;padding:12px;border:2px solid var(--line);border-radius:8px;width:100%;max-width:520px}
+  textarea{min-height:80px}
+  .hint{color:#555;font-size:16px}
+  .error{color:#a11;font-weight:bold}
+  .ok{color:var(--green);font-weight:bold}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+  .stat{background:var(--green);color:#fff;border-radius:12px;padding:16px;text-align:center}
+  .stat strong{display:block;font-size:24px}
+  .stat span{font-size:16px}
+  .stat.gold{background:var(--gold);color:var(--ink)}
+  .clip{border:3px solid var(--green);border-radius:12px;padding:18px;margin:14px 0;background:#fff}
+  .clip h3{margin:0 0 4px;font-size:18px}
+  .clip .meta{color:#555;font-size:16px;margin:0 0 8px}
+  .clip .stars{color:var(--gold-dark);font-size:18px;letter-spacing:2px}
+  .clip p{margin:8px 0}
+  .clip .actions{margin-top:10px}
+  .empty{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:#555;font-size:18px}
+  .sharebox{background:#fffbe6;border:2px solid var(--gold);border-radius:10px;padding:14px;margin-top:10px;word-break:break-word;font-size:16px}
+  footer{text-align:center;color:#555;padding:24px;font-size:16px}
+  @media (max-width:640px){header h1{font-size:22px}}
+
+  /* --- v1.3.2 app shell: separate pages, polished theme --- */
+  body { font-size: 18px; padding-bottom: 84px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 20px; }
+  button { font-size: 18px; }
+  .app-header { max-width: 960px; margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-header .brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #0f766e; }
+  .app-header .app-name { font-weight: 700; font-size: 18px; }
+  .version-badge { display: inline-block; background: #14365d; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .app-page { display: none; }
+  .app-page.active { display: block; }
+  .app-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px; background: #14365d; display: flex; gap: 4px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,.25); border-radius: 16px 16px 0 0; }
+  .app-nav button { flex: 1; background: transparent; border: 2px solid transparent; color: #cfe3e3; font-size: 15px; font-weight: 700; padding: 12px 4px; min-height: 56px; border-radius: 12px; margin: 0; box-shadow: none; }
+  .app-nav button.active { background: #f5b301; color: #14365d; border-color: #f5b301; }
+  .back-btn { background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 18px; padding: 12px 18px; min-height: 56px; margin: 12px 0; }
+  .hint-box { background: #e8f4fd; border: 2px solid #0f766e; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
+  .why-card { background: linear-gradient(135deg, #14365d, #0f766e); color: #fff; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 14px rgba(20,54,93,.25); }
+  .why-card h3 { color: #ffcd00; margin-top: 0; }
+  .why-card p, .why-card li { color: #fff; font-size: 17px; }
+  .why-card ul { margin: 8px 0; padding-left: 22px; }
+  #app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; background: #14365d; color: #fff; font-size: 17px; font-weight: 700; border-radius: 999px; padding: 10px 18px; display: none; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .card, .note, .message, .progress-box, .budget-box, .add-box, #quiz, #breatheBox { border-radius: 18px; box-shadow: 0 4px 14px rgba(20,54,93,.12); }
+  .app-header .settings-btn { margin-left: auto; background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 16px; font-weight: 700; padding: 8px 14px; min-height: 44px; border-radius: 12px; box-shadow: none; }
+
+</style>
+</head>
+<body>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Clip Maker</span><span class="version-badge">v1.3.2</span><button type="button" class="settings-btn" onclick="showAppPage('settings')" aria-label="Settings and privacy">&#9881;&#65038; Settings</button></div>
+<header>
+  <h1>&#127916; Garland Clip Maker</h1>
+  <p>Save &amp; share your best stream moments — as notes you write yourself</p>
+  <span class="badge">v1.3.2 &middot; Clip notes &middot; Works offline &middot; No account needed</span>
+</header>
+
+<main><div class="app-page active" id="page-home">
+  <div class="card">
+    <h2 style="margin-top:0">What this is</h2>
+    <p>This app saves <strong>clip notes</strong> — a title, game, timestamp and a few words about a funny or brilliant moment from your stream — in your own browser on this computer. Use your platform's own clip button to capture the real video, then note the moment here so you can find it again later. The form works, the list works, search works, and everything is saved instantly on this device.</p>
+  </div>
+
+  <div class="stats" aria-label="Clip statistics">
+    <div class="stat"><strong id="statTotal">0</strong><span>Total clip notes</span></div>
+    <div class="stat gold"><strong id="statTop">—</strong><span>Top-rated moment</span></div>
+    <div class="stat"><strong id="statGames">0</strong><span>Games / streams noted</span></div>
+  </div>
+
+  <div class="why-card"><h3>Why Garland?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul></div></div>
+<div class="app-page" id="page-add"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Add clip page. Tap a button below — every button works straight away.</p><h2>1 &middot; Add a clip note</h2>
+  <div class="card">
+    <p class="hint">Fill in the moment while it is fresh — for example right after it happens on stream. Title is required; the rest is optional.</p>
+    <label for="clipTitle">Moment title *</label>
+    <input type="text" id="clipTitle" maxlength="80" placeholder="e.g. Impossible clutch in the final round">
+    <label for="clipGame">Game / stream</label>
+    <input type="text" id="clipGame" maxlength="60" placeholder="e.g. Friday night games">
+    <label for="clipTime">Timestamp in the stream (e.g. 01:23:45)</label>
+    <input type="text" id="clipTime" maxlength="12" placeholder="e.g. 01:23:45">
+    <label for="clipRating">How good was it? (1–5 stars)</label>
+    <select id="clipRating">
+      <option value="5" selected>5 — Absolute banger</option>
+      <option value="4">4 — Great moment</option>
+      <option value="3">3 — Good fun</option>
+      <option value="2">2 — Mildly funny</option>
+      <option value="1">1 — Worth a note</option>
+    </select>
+    <label for="clipNote">What happened?</label>
+    <textarea id="clipNote" maxlength="500" placeholder="e.g. Came back from 1v4 with no health left — chat went wild!"></textarea>
+    <p class="row" style="margin-top:16px">
+      <button class="gold" onclick="addClip()">&#10133; Save Clip Note</button>
+      <button class="ghost" onclick="clearForm()">Clear Form</button>
+    </p>
+    <p id="formMsg" role="status"></p>
+  </div>
+
+  </div>
+<div class="app-page" id="page-clips"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the My clips page. Tap a button below — every button works straight away.</p><h2>2 &middot; Your saved clip notes</h2>
+  <div class="card">
+    <div class="row">
+      <div style="flex:1;min-width:240px">
+        <label for="searchBox" style="margin-top:0">Search your clips</label>
+        <input type="text" id="searchBox" maxlength="80" placeholder="Search title, game or note…">
+      </div>
+      <div>
+        <label for="sortPick" style="margin-top:0">Sort by</label>
+        <select id="sortPick">
+          <option value="newest" selected>Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="rating">Highest rated</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
+    </div>
+    <p class="row" style="margin-top:16px">
+      <button onclick="loadSampleClips()">Load 3 Sample Clips</button>
+      <button class="gold" onclick="exportClips()">&#11015; Export as JSON</button>
+      <button class="danger" onclick="clearAllClips()">Delete All Clips</button>
+    </p>
+    <p id="clipMsg" role="status"></p>
+    <p class="hint">Saved in this browser on this computer only (local storage). Clearing your browser data deletes them. Export as JSON to keep a copy — the Python tool (<code>clips.py</code>) can read that same file.</p>
+    <div id="clipList" style="margin-top:18px"></div>
+  </div>
+
+  </div>
+<div class="app-page" id="page-how"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the How clips work page. Tap a button below — every button works straight away.</p><h2>3 &middot; How real clips work (what this app does not do)</h2>
+  <div class="card">
+    <ol>
+      <li><strong>On stream:</strong> use your platform's own clip button (Twitch / YouTube / Kick) while you are live, or your streaming software's replay buffer. That is what actually captures video.</li>
+      <li><strong>Note it here:</strong> jot the title, timestamp and what happened in this Clip Maker so you can find the moment again later.</li>
+      <li><strong>Share it:</strong> use the <strong>Copy share text</strong> button on a clip note to get a short text summary you can paste into chat, Discord or socials — then attach the real clip link from your platform yourself.</li>
+    </ol>
+    <p class="hint">This app never uploads, downloads or plays video, never asks for your platform login, and never contacts any platform. If a tool promises to clip your stream without your account and consent, do not trust it.</p>
+  </div>
+</div>
+<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Settings &amp; Privacy</h2><div class="card"><h3>Settings</h3><p><button id="settingsTextBtn" type="button">Text size: Normal</button></p><p><button id="settingsClearBtn" type="button" class="danger">Delete all clip notes</button></p><p id="settingsMsg" role="status"></p><h3>Privacy</h3><p>No account, no sign-in, no tracking. Your notes are stored only in this browser on this device. Nothing is sent anywhere. Export your notes to keep a copy — clearing browser data deletes them.</p><p class="small">Version 1.3.2 — Garland Clip Maker</p></div></div>
+<div class="app-page" id="page-help"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Help</h2><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap ← Back to Home on any page to come back here.</p><div class="card"><h3>How to use this app</h3><ul><li>Fill in a moment title, then tap “Save Clip Note”.</li><li>Search or sort your saved clips on the My clips page.</li><li>Tap “Copy share text” to get text to paste elsewhere.</li><li>Tap “Export as JSON” to keep a copy of your notes.</li></ul><h3>Need help?</h3><p>Tap the buttons on each page — every button gives you an answer straight away. If something does not work, close the page and open it again.</p><p>Works offline. Your notes are saved in this browser on this device only — export them to keep a copy.</p><p><button type="button" class="gold" onclick="showAppPage('settings')">⚙️ Open Settings &amp; Privacy</button></p></div></div></main>
+<footer>Garland Clip Maker v1.3.2 &middot; By Joel Garland — Garland AI &middot; US$49 one-off</footer>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "garland-clip-maker-v1";
+  var listEl = document.getElementById("clipList");
+  var formMsg = document.getElementById("formMsg");
+  var searchBox = document.getElementById("searchBox");
+  var sortPick = document.getElementById("sortPick");
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+  function save(arr){
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); return true; }
+    catch(e){ return false; }
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function stars(n){
+    n = Math.max(1, Math.min(5, parseInt(n,10) || 3));
+    var out = "";
+    for (var i=0;i<5;i++){ out += (i<n) ? "\u2605" : "\u2606"; }
+    return out;
+  }
+  function validTime(t){
+    if (!t) { return true; }
+    var m = t.trim().match(/^(\d{1,2}):([0-5]\d)(?::([0-5]\d))?$/);
+    if (!m) { return false; }
+    if (m[3] !== undefined) { return parseInt(m[1], 10) <= 23; }
+    return true;
+  }
+  function showMsg(text, isError){
+    formMsg.textContent = text;
+    formMsg.className = isError ? "error" : "ok";
+    var clipMsg = document.getElementById("clipMsg");
+    if (clipMsg) { clipMsg.textContent = text; clipMsg.className = isError ? "error" : "ok"; }
+    var settingsMsg = document.getElementById("settingsMsg");
+    if (settingsMsg) { settingsMsg.textContent = text; settingsMsg.className = isError ? "error" : "ok"; }
+  }
+
+  window.clearForm = function(){
+    document.getElementById("clipTitle").value = "";
+    document.getElementById("clipGame").value = "";
+    document.getElementById("clipTime").value = "";
+    document.getElementById("clipRating").value = "5";
+    document.getElementById("clipNote").value = "";
+    showMsg("", false);
+    document.getElementById("clipTitle").focus();
+  };
+
+  window.addClip = function(){
+    var title = document.getElementById("clipTitle").value.trim();
+    var game = document.getElementById("clipGame").value.trim();
+    var time = document.getElementById("clipTime").value.trim();
+    var rating = parseInt(document.getElementById("clipRating").value, 10) || 5;
+    var note = document.getElementById("clipNote").value.trim();
+    if (title === ""){ showMsg("Please add a moment title first — that is the one required field.", true); document.getElementById("clipTitle").focus(); return; }
+    if (title.length > 80){ showMsg("Title is too long — keep it to 80 characters.", true); return; }
+    if (!validTime(time)){ showMsg("Timestamp does not look right — use HH:MM:SS or MM:SS, e.g. 01:23:45.", true); return; }
+    var clips = load();
+    clips.push({ id: Date.now().toString(36) + Math.floor(Math.random()*1000).toString(36), title: title, game: game, time: time, rating: rating, note: note, added: new Date().toISOString().slice(0,10) });
+    if (!save(clips)){ showMsg("Could not save — your browser storage may be full or blocked.", true); return; }
+    showMsg("Saved! \u201C" + title + "\u201D is now in your clip notes.", false);
+    clearFormKeepMsg();
+    render();
+  };
+  function clearFormKeepMsg(){
+    document.getElementById("clipTitle").value = "";
+    document.getElementById("clipGame").value = "";
+    document.getElementById("clipTime").value = "";
+    document.getElementById("clipRating").value = "5";
+    document.getElementById("clipNote").value = "";
+  }
+
+  window.deleteClip = function(id){
+    var clips = load().filter(function(c){ return c.id !== id; });
+    save(clips);
+    render();
+  };
+
+  window.copyShare = function(id, btn){
+    var clips = load();
+    var clip = null;
+    for (var i=0;i<clips.length;i++){ if (clips[i].id === id){ clip = clips[i]; break; } }
+    if (!clip){ return; }
+    var text = "\uD83C\uDFAC " + clip.title + (clip.game ? " — " + clip.game : "") + (clip.time ? " at " + clip.time : "") + (clip.note ? ". " + clip.note : "") + " (Clip note — find the real video on my channel.)";
+    var box = document.getElementById("share-" + id);
+    function done(){
+      if (box){ box.style.display = "block"; box.textContent = text; }
+      if (btn){ var old = btn.textContent; btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = old; }, 2000); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ done(); });
+    } else { done(); }
+  };
+
+  window.loadSampleClips = function(){
+    var clips = load();
+    var samples = [
+      { title: "Impossible 1v4 clutch", game: "Friday night games", time: "01:23:45", rating: 5, note: "Came back with almost no health left — chat went wild!" },
+      { title: "The cat walked across the keyboard", game: "Just Chatting", time: "00:42:10", rating: 4, note: "Miso typed a perfect insult into chat and everyone lost it." },
+      { title: "First win of the night", game: "Friday night games", time: "02:05:30", rating: 3, note: "Took three hours, but we finally got there." }
+    ];
+    var now = new Date().toISOString().slice(0,10);
+    for (var i=0;i<samples.length;i++){
+      var d = samples[i];
+      if (clips.some(function(c){ return c.title === d.title; })){ continue; }
+      clips.push({ id: "sample-" + i + "-" + Date.now().toString(36), title: d.title, game: d.game, time: d.time, rating: d.rating, note: d.note, added: now });
+    }
+    save(clips);
+    render();
+    showMsg("Sample clips loaded (skipped any you already had).", false);
+  };
+
+  window.exportClips = function(){
+    var clips = load();
+    if (!window.URL || typeof window.URL.createObjectURL !== "function") {
+      showMsg("Export is not available in this browser — your " + clips.length + " clip note(s) are still saved here. Try Chrome, Edge, Firefox, or Safari.", false);
+      return;
+    }
+    var blob = new Blob([JSON.stringify(clips, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "garland-clip-notes.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    showMsg("Exported " + clips.length + " clip note(s) as garland-clip-notes.json — the Python tool can read this file.", false);
+  };
+
+  window.clearAllClips = function(){
+    var clips = load();
+    if (clips.length === 0){ showMsg("Nothing to delete — your clip list is already empty.", false); return; }
+    if (!window.confirm("Delete all " + clips.length + " clip note(s)? This cannot be undone. Export first if you want a copy.")){ return; }
+    save([]);
+    render();
+    showMsg("All clip notes deleted.", false);
+  };
+
+  function getFiltered(){
+    var q = searchBox.value.trim().toLowerCase();
+    var clips = load();
+    if (q){
+      clips = clips.filter(function(c){
+        return (c.title + " " + (c.game||"") + " " + (c.note||"")).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    var sort = sortPick.value;
+    clips.sort(function(a,b){
+      if (sort === "rating"){ return b.rating - a.rating; }
+      if (sort === "title"){ return a.title.localeCompare(b.title); }
+      if (sort === "oldest"){ return String(a.added).localeCompare(String(b.added)); }
+      return String(b.added).localeCompare(String(a.added));
+    });
+    return clips;
+  }
+
+  function render(){
+    var all = load();
+    var clips = getFiltered();
+    document.getElementById("statTotal").textContent = String(all.length);
+    var games = {};
+    var top = null;
+    for (var i=0;i<all.length;i++){
+      if (all[i].game){ games[all[i].game] = true; }
+      if (!top || all[i].rating > top.rating){ top = all[i]; }
+    }
+    document.getElementById("statGames").textContent = String(Object.keys(games).length);
+    document.getElementById("statTop").textContent = top ? stars(top.rating) : "—";
+    if (clips.length === 0){
+      listEl.innerHTML = '<div class="empty">' + (all.length === 0 ? 'No clip notes yet. Add your first moment above, or load the 3 sample clips to see how it looks.' : 'No clips match your search. Try a different word, or clear the search box.') + '</div>';
+      return;
+    }
+    var html = "";
+    for (var j=0;j<clips.length;j++){
+      var c = clips[j];
+      html += '<div class="clip"><h3>' + esc(c.title) + '</h3>'
+        + '<p class="meta">' + (c.game ? esc(c.game) + " &middot; " : "") + (c.time ? "at " + esc(c.time) + " &middot; " : "") + "saved " + esc(c.added) + '</p>'
+        + '<div class="stars" aria-label="' + c.rating + ' out of 5 stars">' + stars(c.rating) + '</div>'
+        + (c.note ? '<p>' + esc(c.note) + '</p>' : '')
+        + '<div class="actions row"><button class="small gold" onclick="copyShare(\'' + esc(c.id) + '\', this)">Copy share text</button>'
+        + '<button class="small danger" onclick="deleteClip(\'' + esc(c.id) + '\')">Delete</button></div>'
+        + '<div class="sharebox" id="share-' + esc(c.id) + '" style="display:none"></div></div>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  searchBox.addEventListener("input", render);
+  sortPick.addEventListener("change", render);
+  render();
+  /* Settings page wiring */
+  var settingsTextBtn = document.getElementById("settingsTextBtn");
+  var largeText = false;
+  if (settingsTextBtn) { settingsTextBtn.addEventListener("click", function () {
+    largeText = !largeText;
+    document.body.style.fontSize = largeText ? "20px" : "18px";
+    settingsTextBtn.textContent = largeText ? "Text size: Larger" : "Text size: Normal";
+  }); }
+  var settingsClearBtn = document.getElementById("settingsClearBtn");
+  if (settingsClearBtn) { settingsClearBtn.addEventListener("click", function () { window.clearAllClips(); }); }
+})();
+</script>
+<nav class="app-nav" aria-label="App pages"><button type="button" data-page="home" class="active" onclick="showAppPage('home')">🏠 Home</button><button type="button" data-page="add" class="" onclick="showAppPage('add')">➕ Add clip</button><button type="button" data-page="clips" class="" onclick="showAppPage('clips')">🎬 My clips</button><button type="button" data-page="how" class="" onclick="showAppPage('how')">❓ How clips work</button><button type="button" data-page="help" class="" onclick="showAppPage('help')">❓ Help</button></nav><div id="app-toast" role="status"></div>
+<script>
+/* v1.3.2 app shell: separate pages */
+(function(){
+  var toastTimer = null;
+  window.showAppPage = function(name){
+    var pages = document.querySelectorAll(".app-page");
+    for (var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+    var el = document.getElementById("page-" + name);
+    if (el) { el.classList.add("active"); }
+    var btns = document.querySelectorAll(".app-nav button");
+    for (var j=0;j<btns.length;j++){
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
+    }
+    var toast = document.getElementById("app-toast");
+    if (toast){
+      var label = name.charAt(0).toUpperCase() + name.slice(1);
+      toast.textContent = "Opened " + label + " page.";
+      toast.style.display = "block";
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function(){ toast.style.display = "none"; }, 1800);
+    }
+    if (window.scrollTo) { window.scrollTo(0,0); }
+  };
+})();
+</script>
+</body>
+</html>

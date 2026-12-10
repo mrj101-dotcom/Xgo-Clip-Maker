@@ -1,0 +1,29 @@
+{
+  "_note": "Example only \u2014 copy to config.json and edit with your own defaults. Clip notes (text), no real video, no platform connection, no accounts, no keys.",
+  "api": {
+    "twitch_broadcaster_id": "",
+    "twitch_client_id": "",
+    "twitch_helix_base_url": "https://api.twitch.tv/helix",
+    "twitch_oauth_token": "",
+    "youtube_api_key": "",
+    "youtube_data_api_base_url": "https://www.googleapis.com/youtube/v3"
+  },
+  "default_file": "clips.json",
+  "default_rating": 5,
+  "export_filename": "garland-clip-notes.json",
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "rating_labels": {
+    "1": "Worth a note",
+    "2": "Mildly funny",
+    "3": "Good fun",
+    "4": "Great moment",
+    "5": "Absolute banger"
+  },
+  "timestamp_format": "HH:MM:SS or MM:SS",
+  "version": "1.3.2"
+}
