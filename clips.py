@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Garland Clip Maker — clip-note tool (v1.3.2).
+"""Xgo Clip Maker — clip-note tool (v1.3.2).
 
 Saves *clip notes* (title, game, timestamp, rating, note) as JSON on the
 buyer's own computer. Standard library only, no internet, no platform API.
@@ -159,7 +159,7 @@ def cmd_export(args):
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="clips.py",
-        description="Garland Clip Maker v%s — demo clip-note tool. "
+        description="Xgo Clip Maker v%s — demo clip-note tool. "
                     "Text notes only; no real video, no platform API." % VERSION)
     parser.add_argument("--version", action="version", version="%(prog)s " + VERSION)
     parser.add_argument("--file", default=DEFAULT_FILE,

@@ -1,7 +1,7 @@
-# Garland Clip Maker
+# Xgo Clip Maker
 
 **Price: US$49 one-off**
-**By Joel Garland — Garland AI**
+**By Joel Garland — Xgo AI**
 **Version: 1.3.2**
 
 ## What it is
@@ -70,14 +70,14 @@ Notes are stored in `clips.json` next to the script, or in the file given with `
 - Browser notes are stored locally and can be lost if browser data is cleared — export regularly if the notes matter to you. The Python file is a plain local JSON file; anyone with the file can read it, so do not put passwords or private details in a note.
 - No guarantee of views, followers, income or results. This kit is for your own use. You may use it for your own streams, but do not resell the kit itself as your own work.
 
-## How Garland compares with the big platforms — honestly
+## How Xgo compares with the big platforms — honestly
 
 - **Simple:** one HTML file plus one standard-library Python file a buyer can read, edit and run on their own computer. No hidden service, no black box, no install.
 - **Offline demo, no subscription:** both parts run with no account, no API key and no internet connection. One-off price, no monthly fee.
 - **Yours to keep:** the files are the buyer's to use and change. No account to be locked out of.
 - **Honest limits, in writing:** this README says what it does not do.
 
-We do **not** claim to outperform Twitch, YouTube, Kick, OBS or any big platform on capability, speed or scale. They are far bigger systems, built by far bigger teams, and only they (with your own account) can capture real video clips. Garland wins on being small, simple, readable, cheap, and yours.
+We do **not** claim to outperform Twitch, YouTube, Kick, OBS or any big platform on capability, speed or scale. They are far bigger systems, built by far bigger teams, and only they (with your own account) can capture real video clips. Xgo wins on being small, simple, readable, cheap, and yours.
 
 ## Google Gemini (1.3.2)
 
@@ -90,7 +90,7 @@ No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro.
 
 **What this product does with it:** Optional upgrade: ask Gemini to turn a clip note into a punchy share-text line or a title for the moment, using only the note text you wrote. Gemini does not create video clips — the tool still saves your written notes locally.
 
-**Honest limits:** This product does not beat Gemini on raw capability, model size, or scale — Gemini is Google's model, and this starter simply gives you a simple way to use it. Gemini needs internet, your own key, and Google's usage terms (which may include charges). The product still works fully offline without Gemini. Gemini can get things wrong, so check its answers before acting on them. What Garland offers instead is honest and simple: a one-off price, no subscription, no account needed, and a starter made to help people.
+**Honest limits:** This product does not beat Gemini on raw capability, model size, or scale — Gemini is Google's model, and this starter simply gives you a simple way to use it. Gemini needs internet, your own key, and Google's usage terms (which may include charges). The product still works fully offline without Gemini. Gemini can get things wrong, so check its answers before acting on them. What Xgo offers instead is honest and simple: a one-off price, no subscription, no account needed, and a starter made to help people.
 
 ## Version notes
 
@@ -127,7 +127,7 @@ No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro.
 - **Smaller, neater font:** 18px body text, 26px headings, with big tappable buttons kept.
 - **Separate pages, like a real app:** Home, main pages, and Help are separate screens — only one shows at a time. A bottom navigation bar moves between them, and every page has a "Back to Home" button.
 - **More user friendly:** clear labels, helpful hints on every page, confirmation messages when you tap a button, and a Help page in every app.
-- **More professional:** polished header with the Garland brand and a v1.2.0 version badge, card layouts with rounded corners and shadows, colour gradients, and one consistent theme across all Garland apps.
+- **More professional:** polished header with the Xgo brand and a v1.2.0 version badge, card layouts with rounded corners and shadows, colour gradients, and one consistent theme across all Xgo apps.
 - **Fast:** no external requests, no delays, instant replies.
 
 ## Separate pages — how to use them
@@ -144,7 +144,7 @@ Tap the bar at the bottom to move between pages. Only one page shows at a time, 
 - **Editable** — it is one file you can change to suit the person using it.
 
 It does **not** beat big platforms on catalogue, scale, live network, or raw capability. A big platform has more content, more users, and live services this app does not have. This app wins on being simple, cheap, offline, and easy to use — and on being honest about what it does and does not do.
-- **v1.2.0** — Smaller font (18px body, 26px headings), separate pages with bottom navigation, Back buttons and a Help page, polished header with version badge, Why Garland card, and every button re-tested.
+- **v1.2.0** — Smaller font (18px body, 26px headings), separate pages with bottom navigation, Back buttons and a Help page, polished header with version badge, Why Xgo card, and every button re-tested.
 
 **API-ready — works offline as a demo now, connect your own API key to go live.** See `API.md` for the correct API, endpoint, and what you need to supply. No keys are included.
 
